@@ -1,255 +1,218 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { Pause, Play } from "lucide-react";
 
-type Particle = {
-  baseX: number;
-  baseY: number;
-  x: number;
-  y: number;
-  vx: number;
-  vy: number;
-  size: number;
-  phase: number;
-};
+const MotionContext = createContext({ paused: false, toggle: () => {} });
 
-const particleCount = 130;
+export function useBackgroundMotion() {
+  return useContext(MotionContext);
+}
+
+export function MotionToggle() {
+  const { paused, toggle } = useBackgroundMotion();
+  const label = paused ? "Play previews and background animation" : "Pause previews and background animation";
+  return (
+    <button
+      className="motion-toggle"
+      type="button"
+      aria-label={label}
+      title={label}
+      onClick={toggle}
+    >
+      {paused ? <Play size={15} fill="currentColor" /> : <Pause size={15} fill="currentColor" />}
+    </button>
+  );
+}
+
+export function BackgroundMotion({ children }: { children: ReactNode }) {
+  const [paused, setPaused] = useState(false);
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const field = useRef<ReturnType<typeof createField>>(null);
+  useEffect(() => {
+    field.current = createField(canvas.current!);
+    return () => field.current?.dispose();
+  }, []);
+  useEffect(() => field.current?.setPaused(paused), [paused]);
+
+  return (
+    <MotionContext.Provider value={{ paused, toggle: () => setPaused(!paused) }}>
+      <canvas ref={canvas} className="history-particle-field" aria-hidden="true" />
+      {children}
+    </MotionContext.Provider>
+  );
+}
+
 const pointerRadius = 155;
 const linkDistance = 78;
 
-function hasReducedMotion() {
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function makeStar(width: number, height: number) {
+  const baseX = Math.random() * width;
+  const baseY = Math.random() * height;
+  return {
+    baseX,
+    baseY,
+    x: baseX,
+    y: baseY,
+    displayY: baseY,
+    vx: (Math.random() - 0.5) * 0.22,
+    vy: (Math.random() - 0.5) * 0.22,
+    size: 0.8 + Math.random() * 2.1,
+    phase: Math.random() * Math.PI * 2,
+  };
 }
 
-export function HistoryParticleField() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+function createField(canvas: HTMLCanvasElement) {
+  const context = canvas.getContext("2d");
+  if (!context) return null;
+  const pen = context;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const pointer = { active: false, x: 0, y: 0 };
+  let stars: ReturnType<typeof makeStar>[] = [];
+  let width = 0;
+  let height = 0;
+  let paused = false;
+  let tick = 0;
+  let previous = 0;
+  let time = 0;
+  let lastMove = 0;
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
+  function move(event: PointerEvent) {
+    pointer.active =
+      event.pointerType === "mouse" &&
+      !(event.target instanceof Element && event.target.closest(".hero, .site-header"));
+    pointer.x = event.clientX;
+    pointer.y = event.clientY;
+    lastMove = performance.now();
+  }
 
-    if (!canvas) {
-      return;
+  function leave() {
+    pointer.active = false;
+  }
+
+  // The original portfolio's spring, drift, pointer repulsion and scroll parallax.
+  // Simulate at a fixed 60 Hz so the forces feel the same on high refresh displays.
+  function advance() {
+    time += 1000 / 60;
+    const offset = -window.scrollY * 0.28;
+    for (const star of stars) {
+      const dx = star.x - pointer.x;
+      const dy = star.displayY - pointer.y;
+      const distance = Math.hypot(dx, dy);
+      if (pointer.active && distance < pointerRadius && distance > 0.01) {
+        const force = (1 - distance / pointerRadius) * 0.58;
+        star.vx += (dx / distance) * force;
+        star.vy += (dy / distance) * force;
+      }
+      star.vx += (star.baseX - star.x) * 0.0025 + Math.sin(time * 0.00035 + star.phase) * 0.018;
+      star.vy += (star.baseY - star.y) * 0.0025 + Math.cos(time * 0.00028 + star.phase) * 0.018;
+      star.vx *= 0.94;
+      star.vy *= 0.94;
+      star.x += star.vx;
+      star.y += star.vy;
+      star.displayY = (((star.y + offset) % height) + height) % height;
     }
+  }
 
-    const canvasElement = canvas;
-    const interactionTarget = canvasElement.parentElement;
-    const context = canvasElement.getContext("2d");
-
-    if (!context || !interactionTarget) {
-      return;
+  function draw() {
+    const light = document.documentElement.dataset.theme === "light";
+    pen.clearRect(0, 0, width, height);
+    if (pointer.active && !paused && !reduced.matches) {
+      const { x, y } = pointer;
+      const halo = pen.createRadialGradient(x, y, 0, x, y, pointerRadius);
+      halo.addColorStop(0, light ? "#ffad653d" : "#fff0c229");
+      halo.addColorStop(0.5, light ? "#898eff19" : "#5ad7ff12");
+      halo.addColorStop(1, "#5ad7ff00");
+      pen.fillStyle = halo;
+      pen.fillRect(x - pointerRadius, y - pointerRadius, pointerRadius * 2, pointerRadius * 2);
     }
-
-    const sectionElement = interactionTarget;
-    const reducedMotion = hasReducedMotion();
-    const drawingContext = context;
-    let animationFrame = 0;
-    let width = 0;
-    let height = 0;
-    let pixelRatio = 1;
-    let parallaxOffset = 0;
-    let particles: Particle[] = [];
-    const pointer = {
-      active: false,
-      x: 0,
-      y: 0,
-    };
-
-    function updateCanvasPosition() {
-      const sectionBounds = sectionElement.getBoundingClientRect();
-      const sectionTop = sectionBounds.top + window.scrollY;
-      const maxOffset = Math.max(0, sectionBounds.height - height);
-      const offset = Math.min(Math.max(window.scrollY - sectionTop, 0), maxOffset);
-      parallaxOffset = -offset * 0.28;
-      canvasElement.style.transform = `translate3d(-50%, ${offset}px, 0)`;
-
-      if (reducedMotion) {
-        draw(1200);
+    pen.strokeStyle = light ? "#6253a5" : "#80dac2";
+    for (const [i, star] of stars.entries()) {
+      const { x, displayY: y, phase, size } = star;
+      for (let j = 0; j < i; j++) {
+        const other = stars[j];
+        const dx = other.x - x;
+        const dy = other.displayY - y;
+        const square = dx * dx + dy * dy;
+        if (square >= linkDistance * linkDistance) continue;
+        pen.globalAlpha = (1 - Math.sqrt(square) / linkDistance) * 0.15;
+        pen.beginPath();
+        pen.moveTo(x, y);
+        pen.lineTo(other.x, other.displayY);
+        pen.stroke();
+      }
+      const pulse = Math.sin(time * 0.0012 + phase);
+      const radius = Math.max(0.7, size + pulse * 0.32);
+      pen.globalAlpha = (light ? 0.28 : 0.42) + 0.16 * pulse;
+      if (i % 8 === 0) {
+        pen.fillStyle = light ? "#cd5a1a" : "#ffc68f";
+        const arm = Math.ceil(radius * 1.6);
+        pen.fillRect(Math.round(x) - arm, Math.round(y) - 1, 2 * arm, 2);
+        pen.fillRect(Math.round(x) - 1, Math.round(y) - arm, 2, 2 * arm);
+      } else {
+        pen.fillStyle = light ? "#6551a1" : "#d7ffec";
+        pen.beginPath();
+        pen.arc(x, y, radius * 0.85, 0, 2 * Math.PI);
+        pen.fill();
       }
     }
+    pen.globalAlpha = 1;
+  }
 
-    function wrapY(value: number) {
-      if (height <= 0) {
-        return value;
-      }
+  function frame(now: number) {
+    tick = requestAnimationFrame(frame);
+    const step = 1000 / 60;
+    const steps = Math.floor((now - previous) / step);
+    const interacting = pointer.active && now - lastMove < 600;
+    if (steps < (interacting ? 1 : 2)) return;
+    previous += steps * step;
+    for (let i = 0; i < Math.min(steps, 4); i++) advance();
+    draw();
+  }
 
-      return ((value % height) + height) % height;
-    }
+  function sync() {
+    cancelAnimationFrame(tick);
+    if (document.hidden || !width || !height) return;
+    draw();
+    if (reduced.matches || paused) return;
+    previous = performance.now();
+    tick = requestAnimationFrame(frame);
+  }
 
-    function resize() {
-      const bounds = canvasElement.getBoundingClientRect();
-      pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-      width = bounds.width;
-      height = bounds.height;
-      canvasElement.width = Math.floor(width * pixelRatio);
-      canvasElement.height = Math.floor(height * pixelRatio);
-      drawingContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-      updateCanvasPosition();
+  function resize() {
+    width = canvas.clientWidth;
+    height = canvas.clientHeight;
+    const ratio = Math.min(window.devicePixelRatio, 2);
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    pen.setTransform(ratio, 0, 0, ratio, 0, 0);
+    const count = Math.min(180, Math.round((width * height) / 9400));
+    stars = Array.from({ length: count }, () => makeStar(width, height));
+    sync();
+  }
 
-      particles = Array.from({ length: particleCount }, () => {
-        const baseX = Math.random() * width;
-        const baseY = Math.random() * height;
-
-        return {
-          baseX,
-          baseY,
-          x: baseX,
-          y: baseY,
-          vx: (Math.random() - 0.5) * 0.22,
-          vy: (Math.random() - 0.5) * 0.22,
-          size: 0.8 + Math.random() * 2.1,
-          phase: Math.random() * Math.PI * 2,
-        };
-      });
-
-      draw(reducedMotion ? 1200 : performance.now());
-    }
-
-    function updatePointer(event: PointerEvent) {
-      const sectionBounds = sectionElement.getBoundingClientRect();
-
-      if (event.clientY < sectionBounds.top || event.clientY > sectionBounds.bottom) {
-        pointer.active = false;
-        return;
-      }
-
-      const canvasBounds = canvasElement.getBoundingClientRect();
-      pointer.active = true;
-      pointer.x = event.clientX - canvasBounds.left;
-      pointer.y = event.clientY - canvasBounds.top;
-    }
-
-    function clearPointer() {
-      pointer.active = false;
-    }
-
-    function updateParticles(time: number) {
-      for (const particle of particles) {
-        const homeForceX = (particle.baseX - particle.x) * 0.0025;
-        const homeForceY = (particle.baseY - particle.y) * 0.0025;
-        const waveX = Math.sin(time * 0.00035 + particle.phase) * 0.018;
-        const waveY = Math.cos(time * 0.00028 + particle.phase) * 0.018;
-
-        particle.vx += homeForceX + waveX;
-        particle.vy += homeForceY + waveY;
-
-        if (pointer.active) {
-          const dx = particle.x - pointer.x;
-          const displayY = wrapY(particle.y + parallaxOffset);
-          const dy = displayY - pointer.y;
-          const distance = Math.hypot(dx, dy);
-
-          if (distance < pointerRadius && distance > 0.01) {
-            const force = (1 - distance / pointerRadius) * 0.58;
-            particle.vx += (dx / distance) * force;
-            particle.vy += (dy / distance) * force;
-          }
-        }
-
-        particle.vx *= 0.94;
-        particle.vy *= 0.94;
-        particle.x += particle.vx;
-        particle.y += particle.vy;
-      }
-    }
-
-    function draw(time: number) {
-      drawingContext.clearRect(0, 0, width, height);
-
-      const backdrop = drawingContext.createRadialGradient(
-        width * 0.54,
-        wrapY(height * 0.18 + parallaxOffset * 0.35),
-        0,
-        width * 0.54,
-        wrapY(height * 0.22 + parallaxOffset * 0.35),
-        Math.max(width, height) * 0.72,
-      );
-      backdrop.addColorStop(0, "rgba(90, 215, 255, 0.07)");
-      backdrop.addColorStop(0.42, "rgba(128, 218, 194, 0.032)");
-      backdrop.addColorStop(1, "rgba(128, 218, 194, 0)");
-      drawingContext.fillStyle = backdrop;
-      drawingContext.fillRect(0, 0, width, height);
-
-      if (!reducedMotion) {
-        updateParticles(time);
-      }
-
-      drawingContext.save();
-      drawingContext.globalCompositeOperation = "screen";
-
-      for (let i = 0; i < particles.length; i += 1) {
-        for (let j = i + 1; j < particles.length; j += 1) {
-          const first = particles[i];
-          const second = particles[j];
-          const firstY = wrapY(first.y + parallaxOffset);
-          const secondY = wrapY(second.y + parallaxOffset);
-          const distance = Math.hypot(first.x - second.x, firstY - secondY);
-
-          if (distance < linkDistance) {
-            const opacity = (1 - distance / linkDistance) * 0.105;
-            drawingContext.strokeStyle = `rgba(128, 218, 194, ${opacity})`;
-            drawingContext.lineWidth = 1;
-            drawingContext.beginPath();
-            drawingContext.moveTo(first.x, firstY);
-            drawingContext.lineTo(second.x, secondY);
-            drawingContext.stroke();
-          }
-        }
-      }
-
-      for (const particle of particles) {
-        const pulse = Math.sin(time * 0.0012 + particle.phase) * 0.32;
-        const displayY = wrapY(particle.y + parallaxOffset);
-        drawingContext.fillStyle = "rgba(215, 255, 236, 0.56)";
-        drawingContext.beginPath();
-        drawingContext.arc(particle.x, displayY, Math.max(0.7, particle.size + pulse), 0, Math.PI * 2);
-        drawingContext.fill();
-      }
-
-      if (pointer.active) {
-        const aura = drawingContext.createRadialGradient(
-          pointer.x,
-          pointer.y,
-          0,
-          pointer.x,
-          pointer.y,
-          pointerRadius,
-        );
-        aura.addColorStop(0, "rgba(255, 240, 194, 0.16)");
-        aura.addColorStop(0.5, "rgba(90, 215, 255, 0.07)");
-        aura.addColorStop(1, "rgba(90, 215, 255, 0)");
-        drawingContext.fillStyle = aura;
-        drawingContext.beginPath();
-        drawingContext.arc(pointer.x, pointer.y, pointerRadius, 0, Math.PI * 2);
-        drawingContext.fill();
-      }
-
-      drawingContext.restore();
-
-      if (!reducedMotion) {
-        animationFrame = requestAnimationFrame(draw);
-      }
-    }
-
-    resize();
-    window.addEventListener("resize", resize);
-    window.addEventListener("scroll", updateCanvasPosition, { passive: true });
-    window.addEventListener("pointermove", updatePointer, { passive: true });
-    window.addEventListener("pointerleave", clearPointer);
-    window.addEventListener("pointercancel", clearPointer);
-
-    if (!reducedMotion) {
-      animationFrame = requestAnimationFrame(draw);
-    }
-
-    return () => {
-      cancelAnimationFrame(animationFrame);
-      window.removeEventListener("resize", resize);
-      window.removeEventListener("scroll", updateCanvasPosition);
-      window.removeEventListener("pointermove", updatePointer);
-      window.removeEventListener("pointerleave", clearPointer);
-      window.removeEventListener("pointercancel", clearPointer);
-    };
-  }, []);
-
-  return <canvas className="history-particle-field" ref={canvasRef} aria-hidden="true" />;
+  const size = new ResizeObserver(resize);
+  size.observe(canvas);
+  const theme = new MutationObserver(sync);
+  theme.observe(document.documentElement, { attributeFilter: ["data-theme"] });
+  const events = new AbortController();
+  const { signal } = events;
+  window.addEventListener("pointermove", move, { passive: true, signal });
+  document.documentElement.addEventListener("pointerleave", leave, { signal });
+  window.addEventListener("pointercancel", leave, { signal });
+  window.addEventListener("blur", leave, { signal });
+  document.addEventListener("visibilitychange", sync, { signal });
+  reduced.addEventListener("change", sync, { signal });
+  return {
+    setPaused(value: boolean) {
+      paused = value;
+      sync();
+    },
+    dispose() {
+      cancelAnimationFrame(tick);
+      events.abort();
+      theme.disconnect();
+      size.disconnect();
+    },
+  };
 }

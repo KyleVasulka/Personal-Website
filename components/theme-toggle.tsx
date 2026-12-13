@@ -1,73 +1,29 @@
 "use client";
 
 import { Moon, Sun } from "lucide-react";
-import { useEffect, useSyncExternalStore } from "react";
-import { Button } from "@/components/ui/button";
-
-const storageKey = "theme";
-const themeChangeEvent = "themechange";
-type Theme = "dark" | "light";
-
-function getPreferredTheme(): Theme {
-  const stored = window.localStorage.getItem(storageKey);
-
-  if (stored === "light" || stored === "dark") {
-    return stored;
-  }
-
-  return window.matchMedia("(prefers-color-scheme: dark)").matches
-    ? "dark"
-    : "light";
-}
-
-function getServerTheme(): Theme {
-  return "dark";
-}
-
-function subscribeToThemeChanges(callback: () => void) {
-  window.addEventListener("storage", callback);
-  window.addEventListener(themeChangeEvent, callback);
-
-  return () => {
-    window.removeEventListener("storage", callback);
-    window.removeEventListener(themeChangeEvent, callback);
-  };
-}
 
 export function ThemeToggle() {
-  const theme = useSyncExternalStore(
-    subscribeToThemeChanges,
-    getPreferredTheme,
-    getServerTheme,
-  );
-
-  useEffect(() => {
-    document.documentElement.classList.toggle("dark", theme === "dark");
-    window.localStorage.setItem(storageKey, theme);
-  }, [theme]);
-
   function toggleTheme() {
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    document.documentElement.classList.toggle("dark", nextTheme === "dark");
-    window.localStorage.setItem(storageKey, nextTheme);
-    window.dispatchEvent(new Event(themeChangeEvent));
+    const root = document.documentElement;
+    const theme = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = theme;
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      // Browsers with storage disabled can still change the current page.
+    }
   }
 
   return (
-    <Button
-      aria-label="Toggle color theme"
-      className="theme-toggle"
-      onClick={toggleTheme}
-      size="icon"
-      suppressHydrationWarning
+    <button
+      className="theme-toggle icon-button"
       type="button"
-      variant="ghost"
+      onClick={toggleTheme}
+      aria-label="Toggle color theme"
+      title="Toggle color theme"
     >
-      {theme === "dark" ? (
-        <Sun aria-hidden="true" />
-      ) : (
-        <Moon aria-hidden="true" />
-      )}
-    </Button>
+      <Sun aria-hidden="true" />
+      <Moon aria-hidden="true" />
+    </button>
   );
 }

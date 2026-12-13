@@ -9,44 +9,51 @@
         "pages": [
           {
             "name": "page_01.png",
-            "src": "/Manga/Lullaby_of_the_ember_veil/chapter_1/page_01.png"
+            "src": "/Manga/Lullaby_of_the_ember_veil/chapter_1/page_01.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "page_02.png",
-            "src": "/Manga/Lullaby_of_the_ember_veil/chapter_1/page_02.png"
+            "src": "/Manga/Lullaby_of_the_ember_veil/chapter_1/page_02.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "page_03.png",
-            "src": "/Manga/Lullaby_of_the_ember_veil/chapter_1/page_03.png"
+            "src": "/Manga/Lullaby_of_the_ember_veil/chapter_1/page_03.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "page_04.png",
-            "src": "/Manga/Lullaby_of_the_ember_veil/chapter_1/page_04.png"
+            "src": "/Manga/Lullaby_of_the_ember_veil/chapter_1/page_04.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "page_05.png",
-            "src": "/Manga/Lullaby_of_the_ember_veil/chapter_1/page_05.png"
+            "src": "/Manga/Lullaby_of_the_ember_veil/chapter_1/page_05.png",
+            "width": 1023,
+            "height": 1537
           },
           {
             "name": "page_06.png",
-            "src": "/Manga/Lullaby_of_the_ember_veil/chapter_1/page_06.png"
+            "src": "/Manga/Lullaby_of_the_ember_veil/chapter_1/page_06.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "page_07.png",
-            "src": "/Manga/Lullaby_of_the_ember_veil/chapter_1/page_07.png"
+            "src": "/Manga/Lullaby_of_the_ember_veil/chapter_1/page_07.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "page_08.png",
-            "src": "/Manga/Lullaby_of_the_ember_veil/chapter_1/page_08.png"
-          }
-        ]
-      },
-      {
-        "name": "images",
-        "pages": [
-          {
-            "name": "thumbnail.png",
-            "src": "/Manga/Lullaby_of_the_ember_veil/images/thumbnail.png"
+            "src": "/Manga/Lullaby_of_the_ember_veil/chapter_1/page_08.png",
+            "width": 1024,
+            "height": 1536
           }
         ]
       }
@@ -62,51 +69,75 @@
         "pages": [
           {
             "name": "page_01.png",
-            "src": "/Manga/Moonmilk_grimoire/chapter_1/page_01.png"
+            "src": "/Manga/Moonmilk_grimoire/chapter_1/page_01.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "page_02.png",
-            "src": "/Manga/Moonmilk_grimoire/chapter_1/page_02.png"
+            "src": "/Manga/Moonmilk_grimoire/chapter_1/page_02.png",
+            "width": 864,
+            "height": 1821
           },
           {
             "name": "page_03.png",
-            "src": "/Manga/Moonmilk_grimoire/chapter_1/page_03.png"
+            "src": "/Manga/Moonmilk_grimoire/chapter_1/page_03.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "page_04.png",
-            "src": "/Manga/Moonmilk_grimoire/chapter_1/page_04.png"
+            "src": "/Manga/Moonmilk_grimoire/chapter_1/page_04.png",
+            "width": 864,
+            "height": 1821
           },
           {
             "name": "page_05.png",
-            "src": "/Manga/Moonmilk_grimoire/chapter_1/page_05.png"
+            "src": "/Manga/Moonmilk_grimoire/chapter_1/page_05.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "page_06.png",
-            "src": "/Manga/Moonmilk_grimoire/chapter_1/page_06.png"
+            "src": "/Manga/Moonmilk_grimoire/chapter_1/page_06.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "page_07.png",
-            "src": "/Manga/Moonmilk_grimoire/chapter_1/page_07.png"
+            "src": "/Manga/Moonmilk_grimoire/chapter_1/page_07.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "page_08.png",
-            "src": "/Manga/Moonmilk_grimoire/chapter_1/page_08.png"
+            "src": "/Manga/Moonmilk_grimoire/chapter_1/page_08.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "page_09.png",
-            "src": "/Manga/Moonmilk_grimoire/chapter_1/page_09.png"
+            "src": "/Manga/Moonmilk_grimoire/chapter_1/page_09.png",
+            "width": 864,
+            "height": 1821
           },
           {
             "name": "page_10.png",
-            "src": "/Manga/Moonmilk_grimoire/chapter_1/page_10.png"
+            "src": "/Manga/Moonmilk_grimoire/chapter_1/page_10.png",
+            "width": 864,
+            "height": 1821
           },
           {
             "name": "page_11.png",
-            "src": "/Manga/Moonmilk_grimoire/chapter_1/page_11.png"
+            "src": "/Manga/Moonmilk_grimoire/chapter_1/page_11.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "page_12.png",
-            "src": "/Manga/Moonmilk_grimoire/chapter_1/page_12.png"
+            "src": "/Manga/Moonmilk_grimoire/chapter_1/page_12.png",
+            "width": 864,
+            "height": 1821
           }
         ]
       }
@@ -122,51 +153,75 @@
         "pages": [
           {
             "name": "chapter_01_page_01.png",
-            "src": "/Manga/Mud_Moon_Lullaby/chapter_1/chapter_01_page_01.png"
+            "src": "/Manga/Mud_Moon_Lullaby/chapter_1/chapter_01_page_01.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_01_page_02.png",
-            "src": "/Manga/Mud_Moon_Lullaby/chapter_1/chapter_01_page_02.png"
+            "src": "/Manga/Mud_Moon_Lullaby/chapter_1/chapter_01_page_02.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_01_page_03.png",
-            "src": "/Manga/Mud_Moon_Lullaby/chapter_1/chapter_01_page_03.png"
+            "src": "/Manga/Mud_Moon_Lullaby/chapter_1/chapter_01_page_03.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_01_page_04.png",
-            "src": "/Manga/Mud_Moon_Lullaby/chapter_1/chapter_01_page_04.png"
+            "src": "/Manga/Mud_Moon_Lullaby/chapter_1/chapter_01_page_04.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_01_page_05.png",
-            "src": "/Manga/Mud_Moon_Lullaby/chapter_1/chapter_01_page_05.png"
+            "src": "/Manga/Mud_Moon_Lullaby/chapter_1/chapter_01_page_05.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_01_page_06.png",
-            "src": "/Manga/Mud_Moon_Lullaby/chapter_1/chapter_01_page_06.png"
+            "src": "/Manga/Mud_Moon_Lullaby/chapter_1/chapter_01_page_06.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_01_page_07.png",
-            "src": "/Manga/Mud_Moon_Lullaby/chapter_1/chapter_01_page_07.png"
+            "src": "/Manga/Mud_Moon_Lullaby/chapter_1/chapter_01_page_07.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_01_page_08.png",
-            "src": "/Manga/Mud_Moon_Lullaby/chapter_1/chapter_01_page_08.png"
+            "src": "/Manga/Mud_Moon_Lullaby/chapter_1/chapter_01_page_08.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_01_page_09.png",
-            "src": "/Manga/Mud_Moon_Lullaby/chapter_1/chapter_01_page_09.png"
+            "src": "/Manga/Mud_Moon_Lullaby/chapter_1/chapter_01_page_09.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_01_page_10.png",
-            "src": "/Manga/Mud_Moon_Lullaby/chapter_1/chapter_01_page_10.png"
+            "src": "/Manga/Mud_Moon_Lullaby/chapter_1/chapter_01_page_10.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_01_page_11.png",
-            "src": "/Manga/Mud_Moon_Lullaby/chapter_1/chapter_01_page_11.png"
+            "src": "/Manga/Mud_Moon_Lullaby/chapter_1/chapter_01_page_11.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_01_page_12.png",
-            "src": "/Manga/Mud_Moon_Lullaby/chapter_1/chapter_01_page_12.png"
+            "src": "/Manga/Mud_Moon_Lullaby/chapter_1/chapter_01_page_12.png",
+            "width": 1024,
+            "height": 1536
           }
         ]
       }
@@ -182,51 +237,75 @@
         "pages": [
           {
             "name": "chapter_1_page_01.png",
-            "src": "/Manga/RebornAgain1/Chapter%201/chapter_1_page_01.png"
+            "src": "/Manga/RebornAgain1/Chapter%201/chapter_1_page_01.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_02.png",
-            "src": "/Manga/RebornAgain1/Chapter%201/chapter_1_page_02.png"
+            "src": "/Manga/RebornAgain1/Chapter%201/chapter_1_page_02.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_03.png",
-            "src": "/Manga/RebornAgain1/Chapter%201/chapter_1_page_03.png"
+            "src": "/Manga/RebornAgain1/Chapter%201/chapter_1_page_03.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_04.png",
-            "src": "/Manga/RebornAgain1/Chapter%201/chapter_1_page_04.png"
+            "src": "/Manga/RebornAgain1/Chapter%201/chapter_1_page_04.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_05.png",
-            "src": "/Manga/RebornAgain1/Chapter%201/chapter_1_page_05.png"
+            "src": "/Manga/RebornAgain1/Chapter%201/chapter_1_page_05.png",
+            "width": 1024,
+            "height": 1535
           },
           {
             "name": "chapter_1_page_06.png",
-            "src": "/Manga/RebornAgain1/Chapter%201/chapter_1_page_06.png"
+            "src": "/Manga/RebornAgain1/Chapter%201/chapter_1_page_06.png",
+            "width": 1024,
+            "height": 1535
           },
           {
             "name": "chapter_1_page_07.png",
-            "src": "/Manga/RebornAgain1/Chapter%201/chapter_1_page_07.png"
+            "src": "/Manga/RebornAgain1/Chapter%201/chapter_1_page_07.png",
+            "width": 1024,
+            "height": 1535
           },
           {
             "name": "chapter_1_page_08.png",
-            "src": "/Manga/RebornAgain1/Chapter%201/chapter_1_page_08.png"
+            "src": "/Manga/RebornAgain1/Chapter%201/chapter_1_page_08.png",
+            "width": 1024,
+            "height": 1535
           },
           {
             "name": "chapter_1_page_09.png",
-            "src": "/Manga/RebornAgain1/Chapter%201/chapter_1_page_09.png"
+            "src": "/Manga/RebornAgain1/Chapter%201/chapter_1_page_09.png",
+            "width": 1024,
+            "height": 1535
           },
           {
             "name": "chapter_1_page_10.png",
-            "src": "/Manga/RebornAgain1/Chapter%201/chapter_1_page_10.png"
+            "src": "/Manga/RebornAgain1/Chapter%201/chapter_1_page_10.png",
+            "width": 1024,
+            "height": 1535
           },
           {
             "name": "chapter_1_page_11.png",
-            "src": "/Manga/RebornAgain1/Chapter%201/chapter_1_page_11.png"
+            "src": "/Manga/RebornAgain1/Chapter%201/chapter_1_page_11.png",
+            "width": 1024,
+            "height": 1535
           },
           {
             "name": "chapter_1_page_12.png",
-            "src": "/Manga/RebornAgain1/Chapter%201/chapter_1_page_12.png"
+            "src": "/Manga/RebornAgain1/Chapter%201/chapter_1_page_12.png",
+            "width": 1024,
+            "height": 1535
           }
         ]
       }
@@ -242,39 +321,57 @@
         "pages": [
           {
             "name": "page_1.jpg",
-            "src": "/Manga/Story1/Chapter%201/page_1.jpg"
+            "src": "/Manga/Story1/Chapter%201/page_1.jpg",
+            "width": 1280,
+            "height": 853
           },
           {
             "name": "page_2.jpg",
-            "src": "/Manga/Story1/Chapter%201/page_2.jpg"
+            "src": "/Manga/Story1/Chapter%201/page_2.jpg",
+            "width": 1280,
+            "height": 853
           },
           {
             "name": "page3.jpg",
-            "src": "/Manga/Story1/Chapter%201/page3.jpg"
+            "src": "/Manga/Story1/Chapter%201/page3.jpg",
+            "width": 1280,
+            "height": 853
           },
           {
             "name": "page4.jpg",
-            "src": "/Manga/Story1/Chapter%201/page4.jpg"
+            "src": "/Manga/Story1/Chapter%201/page4.jpg",
+            "width": 853,
+            "height": 1280
           },
           {
             "name": "page5.jpg",
-            "src": "/Manga/Story1/Chapter%201/page5.jpg"
+            "src": "/Manga/Story1/Chapter%201/page5.jpg",
+            "width": 1280,
+            "height": 853
           },
           {
             "name": "page6.jpg",
-            "src": "/Manga/Story1/Chapter%201/page6.jpg"
+            "src": "/Manga/Story1/Chapter%201/page6.jpg",
+            "width": 1280,
+            "height": 853
           },
           {
             "name": "page7.jpg",
-            "src": "/Manga/Story1/Chapter%201/page7.jpg"
+            "src": "/Manga/Story1/Chapter%201/page7.jpg",
+            "width": 1280,
+            "height": 853
           },
           {
             "name": "page8.jpg",
-            "src": "/Manga/Story1/Chapter%201/page8.jpg"
+            "src": "/Manga/Story1/Chapter%201/page8.jpg",
+            "width": 853,
+            "height": 1280
           },
           {
             "name": "page9.jpg",
-            "src": "/Manga/Story1/Chapter%201/page9.jpg"
+            "src": "/Manga/Story1/Chapter%201/page9.jpg",
+            "width": 1280,
+            "height": 853
           }
         ]
       },
@@ -283,27 +380,39 @@
         "pages": [
           {
             "name": "page_1.jpg",
-            "src": "/Manga/Story1/Chapter%202/page_1.jpg"
+            "src": "/Manga/Story1/Chapter%202/page_1.jpg",
+            "width": 1280,
+            "height": 1085
           },
           {
             "name": "page_2.jpg",
-            "src": "/Manga/Story1/Chapter%202/page_2.jpg"
+            "src": "/Manga/Story1/Chapter%202/page_2.jpg",
+            "width": 853,
+            "height": 1280
           },
           {
             "name": "page_3.jpg",
-            "src": "/Manga/Story1/Chapter%202/page_3.jpg"
+            "src": "/Manga/Story1/Chapter%202/page_3.jpg",
+            "width": 1280,
+            "height": 853
           },
           {
             "name": "page_4.jpg",
-            "src": "/Manga/Story1/Chapter%202/page_4.jpg"
+            "src": "/Manga/Story1/Chapter%202/page_4.jpg",
+            "width": 1280,
+            "height": 853
           },
           {
             "name": "page_5.jpg",
-            "src": "/Manga/Story1/Chapter%202/page_5.jpg"
+            "src": "/Manga/Story1/Chapter%202/page_5.jpg",
+            "width": 1280,
+            "height": 853
           },
           {
             "name": "page_6.jpg",
-            "src": "/Manga/Story1/Chapter%202/page_6.jpg"
+            "src": "/Manga/Story1/Chapter%202/page_6.jpg",
+            "width": 853,
+            "height": 1280
           }
         ]
       },
@@ -312,11 +421,15 @@
         "pages": [
           {
             "name": "page_1.jpg",
-            "src": "/Manga/Story1/Chapter%203/page_1.jpg"
+            "src": "/Manga/Story1/Chapter%203/page_1.jpg",
+            "width": 1280,
+            "height": 853
           },
           {
             "name": "page_2.jpg",
-            "src": "/Manga/Story1/Chapter%203/page_2.jpg"
+            "src": "/Manga/Story1/Chapter%203/page_2.jpg",
+            "width": 1280,
+            "height": 853
           }
         ]
       }
@@ -332,75 +445,111 @@
         "pages": [
           {
             "name": "chapter_1_page_01.png",
-            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_01.png"
+            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_01.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_02.png",
-            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_02.png"
+            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_02.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_03.png",
-            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_03.png"
+            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_03.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_04.png",
-            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_04.png"
+            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_04.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_05.png",
-            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_05.png"
+            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_05.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_06.png",
-            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_06.png"
+            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_06.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_07.png",
-            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_07.png"
+            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_07.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_08.png",
-            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_08.png"
+            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_08.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_09.png",
-            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_09.png"
+            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_09.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_10.png",
-            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_10.png"
+            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_10.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_11.png",
-            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_11.png"
+            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_11.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_12.png",
-            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_12.png"
+            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_12.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_13.png",
-            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_13.png"
+            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_13.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_14.png",
-            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_14.png"
+            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_14.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_15.png",
-            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_15.png"
+            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_15.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_16.png",
-            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_16.png"
+            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_16.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_17.png",
-            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_17.png"
+            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_17.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_18.png",
-            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_18.png"
+            "src": "/Manga/The_Cradle_Grimoire/chapter_1/chapter_1_page_18.png",
+            "width": 1024,
+            "height": 1536
           }
         ]
       }
@@ -416,51 +565,75 @@
         "pages": [
           {
             "name": "chapter_1_page_01.png",
-            "src": "/Manga/The_Cradle_Magicians_False_Babble/chapter_1/chapter_1_page_01.png"
+            "src": "/Manga/The_Cradle_Magicians_False_Babble/chapter_1/chapter_1_page_01.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_02.png",
-            "src": "/Manga/The_Cradle_Magicians_False_Babble/chapter_1/chapter_1_page_02.png"
+            "src": "/Manga/The_Cradle_Magicians_False_Babble/chapter_1/chapter_1_page_02.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_03.png",
-            "src": "/Manga/The_Cradle_Magicians_False_Babble/chapter_1/chapter_1_page_03.png"
+            "src": "/Manga/The_Cradle_Magicians_False_Babble/chapter_1/chapter_1_page_03.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_04.png",
-            "src": "/Manga/The_Cradle_Magicians_False_Babble/chapter_1/chapter_1_page_04.png"
+            "src": "/Manga/The_Cradle_Magicians_False_Babble/chapter_1/chapter_1_page_04.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_05.png",
-            "src": "/Manga/The_Cradle_Magicians_False_Babble/chapter_1/chapter_1_page_05.png"
+            "src": "/Manga/The_Cradle_Magicians_False_Babble/chapter_1/chapter_1_page_05.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_06.png",
-            "src": "/Manga/The_Cradle_Magicians_False_Babble/chapter_1/chapter_1_page_06.png"
+            "src": "/Manga/The_Cradle_Magicians_False_Babble/chapter_1/chapter_1_page_06.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_07.png",
-            "src": "/Manga/The_Cradle_Magicians_False_Babble/chapter_1/chapter_1_page_07.png"
+            "src": "/Manga/The_Cradle_Magicians_False_Babble/chapter_1/chapter_1_page_07.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_08.png",
-            "src": "/Manga/The_Cradle_Magicians_False_Babble/chapter_1/chapter_1_page_08.png"
+            "src": "/Manga/The_Cradle_Magicians_False_Babble/chapter_1/chapter_1_page_08.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_09.png",
-            "src": "/Manga/The_Cradle_Magicians_False_Babble/chapter_1/chapter_1_page_09.png"
+            "src": "/Manga/The_Cradle_Magicians_False_Babble/chapter_1/chapter_1_page_09.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_10.png",
-            "src": "/Manga/The_Cradle_Magicians_False_Babble/chapter_1/chapter_1_page_10.png"
+            "src": "/Manga/The_Cradle_Magicians_False_Babble/chapter_1/chapter_1_page_10.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_11.png",
-            "src": "/Manga/The_Cradle_Magicians_False_Babble/chapter_1/chapter_1_page_11.png"
+            "src": "/Manga/The_Cradle_Magicians_False_Babble/chapter_1/chapter_1_page_11.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_12.png",
-            "src": "/Manga/The_Cradle_Magicians_False_Babble/chapter_1/chapter_1_page_12.png"
+            "src": "/Manga/The_Cradle_Magicians_False_Babble/chapter_1/chapter_1_page_12.png",
+            "width": 1024,
+            "height": 1536
           }
         ]
       }
@@ -476,67 +649,99 @@
         "pages": [
           {
             "name": "chapter_01_page_01.png",
-            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_01.png"
+            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_01.png",
+            "width": 864,
+            "height": 1821
           },
           {
             "name": "chapter_01_page_02.png",
-            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_02.png"
+            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_02.png",
+            "width": 863,
+            "height": 1823
           },
           {
             "name": "chapter_01_page_03.png",
-            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_03.png"
+            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_03.png",
+            "width": 863,
+            "height": 1823
           },
           {
             "name": "chapter_01_page_04.png",
-            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_04.png"
+            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_04.png",
+            "width": 862,
+            "height": 1825
           },
           {
             "name": "chapter_01_page_05.png",
-            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_05.png"
+            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_05.png",
+            "width": 862,
+            "height": 1824
           },
           {
             "name": "chapter_01_page_06.png",
-            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_06.png"
+            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_06.png",
+            "width": 862,
+            "height": 1824
           },
           {
             "name": "chapter_01_page_07.png",
-            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_07.png"
+            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_07.png",
+            "width": 862,
+            "height": 1825
           },
           {
             "name": "chapter_01_page_08.png",
-            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_08.png"
+            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_08.png",
+            "width": 862,
+            "height": 1825
           },
           {
             "name": "chapter_01_page_09.png",
-            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_09.png"
+            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_09.png",
+            "width": 862,
+            "height": 1825
           },
           {
             "name": "chapter_01_page_10.png",
-            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_10.png"
+            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_10.png",
+            "width": 862,
+            "height": 1825
           },
           {
             "name": "chapter_01_page_11.png",
-            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_11.png"
+            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_11.png",
+            "width": 862,
+            "height": 1825
           },
           {
             "name": "chapter_01_page_12.png",
-            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_12.png"
+            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_12.png",
+            "width": 862,
+            "height": 1825
           },
           {
             "name": "chapter_01_page_13.png",
-            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_13.png"
+            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_13.png",
+            "width": 862,
+            "height": 1825
           },
           {
             "name": "chapter_01_page_14.png",
-            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_14.png"
+            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_14.png",
+            "width": 862,
+            "height": 1824
           },
           {
             "name": "chapter_01_page_15.png",
-            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_15.png"
+            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_15.png",
+            "width": 862,
+            "height": 1824
           },
           {
             "name": "chapter_01_page_16.png",
-            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_16.png"
+            "src": "/Manga/The_Cradle_That_Heard_the_Stars/chapter_1/chapter_01_page_16.png",
+            "width": 862,
+            "height": 1824
           }
         ]
       }
@@ -552,51 +757,75 @@
         "pages": [
           {
             "name": "page_01.png",
-            "src": "/Manga/The_Cradle_That_Hears_Mana/chapter_1/page_01.png"
+            "src": "/Manga/The_Cradle_That_Hears_Mana/chapter_1/page_01.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "page_02.png",
-            "src": "/Manga/The_Cradle_That_Hears_Mana/chapter_1/page_02.png"
+            "src": "/Manga/The_Cradle_That_Hears_Mana/chapter_1/page_02.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "page_03.png",
-            "src": "/Manga/The_Cradle_That_Hears_Mana/chapter_1/page_03.png"
+            "src": "/Manga/The_Cradle_That_Hears_Mana/chapter_1/page_03.png",
+            "width": 864,
+            "height": 1821
           },
           {
             "name": "page_04.png",
-            "src": "/Manga/The_Cradle_That_Hears_Mana/chapter_1/page_04.png"
+            "src": "/Manga/The_Cradle_That_Hears_Mana/chapter_1/page_04.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "page_05.png",
-            "src": "/Manga/The_Cradle_That_Hears_Mana/chapter_1/page_05.png"
+            "src": "/Manga/The_Cradle_That_Hears_Mana/chapter_1/page_05.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "page_06.png",
-            "src": "/Manga/The_Cradle_That_Hears_Mana/chapter_1/page_06.png"
+            "src": "/Manga/The_Cradle_That_Hears_Mana/chapter_1/page_06.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "page_07.png",
-            "src": "/Manga/The_Cradle_That_Hears_Mana/chapter_1/page_07.png"
+            "src": "/Manga/The_Cradle_That_Hears_Mana/chapter_1/page_07.png",
+            "width": 972,
+            "height": 1619
           },
           {
             "name": "page_08.png",
-            "src": "/Manga/The_Cradle_That_Hears_Mana/chapter_1/page_08.png"
+            "src": "/Manga/The_Cradle_That_Hears_Mana/chapter_1/page_08.png",
+            "width": 864,
+            "height": 1821
           },
           {
             "name": "page_09.png",
-            "src": "/Manga/The_Cradle_That_Hears_Mana/chapter_1/page_09.png"
+            "src": "/Manga/The_Cradle_That_Hears_Mana/chapter_1/page_09.png",
+            "width": 928,
+            "height": 1695
           },
           {
             "name": "page_10.png",
-            "src": "/Manga/The_Cradle_That_Hears_Mana/chapter_1/page_10.png"
+            "src": "/Manga/The_Cradle_That_Hears_Mana/chapter_1/page_10.png",
+            "width": 854,
+            "height": 1840
           },
           {
             "name": "page_11.png",
-            "src": "/Manga/The_Cradle_That_Hears_Mana/chapter_1/page_11.png"
+            "src": "/Manga/The_Cradle_That_Hears_Mana/chapter_1/page_11.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "page_12.png",
-            "src": "/Manga/The_Cradle_That_Hears_Mana/chapter_1/page_12.png"
+            "src": "/Manga/The_Cradle_That_Hears_Mana/chapter_1/page_12.png",
+            "width": 864,
+            "height": 1821
           }
         ]
       }
@@ -612,51 +841,75 @@
         "pages": [
           {
             "name": "chapter_1_page_01.png",
-            "src": "/Manga/the_cradle_that_hears_spells/chapter_1/chapter_1_page_01.png"
+            "src": "/Manga/the_cradle_that_hears_spells/chapter_1/chapter_1_page_01.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_02.png",
-            "src": "/Manga/the_cradle_that_hears_spells/chapter_1/chapter_1_page_02.png"
+            "src": "/Manga/the_cradle_that_hears_spells/chapter_1/chapter_1_page_02.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_03.png",
-            "src": "/Manga/the_cradle_that_hears_spells/chapter_1/chapter_1_page_03.png"
+            "src": "/Manga/the_cradle_that_hears_spells/chapter_1/chapter_1_page_03.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_04.png",
-            "src": "/Manga/the_cradle_that_hears_spells/chapter_1/chapter_1_page_04.png"
+            "src": "/Manga/the_cradle_that_hears_spells/chapter_1/chapter_1_page_04.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_1_page_05.png",
-            "src": "/Manga/the_cradle_that_hears_spells/chapter_1/chapter_1_page_05.png"
+            "src": "/Manga/the_cradle_that_hears_spells/chapter_1/chapter_1_page_05.png",
+            "width": 1024,
+            "height": 1535
           },
           {
             "name": "chapter_1_page_06.png",
-            "src": "/Manga/the_cradle_that_hears_spells/chapter_1/chapter_1_page_06.png"
+            "src": "/Manga/the_cradle_that_hears_spells/chapter_1/chapter_1_page_06.png",
+            "width": 1024,
+            "height": 1535
           },
           {
             "name": "chapter_1_page_07.png",
-            "src": "/Manga/the_cradle_that_hears_spells/chapter_1/chapter_1_page_07.png"
+            "src": "/Manga/the_cradle_that_hears_spells/chapter_1/chapter_1_page_07.png",
+            "width": 1024,
+            "height": 1535
           },
           {
             "name": "chapter_1_page_08.png",
-            "src": "/Manga/the_cradle_that_hears_spells/chapter_1/chapter_1_page_08.png"
+            "src": "/Manga/the_cradle_that_hears_spells/chapter_1/chapter_1_page_08.png",
+            "width": 1024,
+            "height": 1535
           },
           {
             "name": "chapter_1_page_09.png",
-            "src": "/Manga/the_cradle_that_hears_spells/chapter_1/chapter_1_page_09.png"
+            "src": "/Manga/the_cradle_that_hears_spells/chapter_1/chapter_1_page_09.png",
+            "width": 1024,
+            "height": 1535
           },
           {
             "name": "chapter_1_page_10.png",
-            "src": "/Manga/the_cradle_that_hears_spells/chapter_1/chapter_1_page_10.png"
+            "src": "/Manga/the_cradle_that_hears_spells/chapter_1/chapter_1_page_10.png",
+            "width": 1024,
+            "height": 1535
           },
           {
             "name": "chapter_1_page_11.png",
-            "src": "/Manga/the_cradle_that_hears_spells/chapter_1/chapter_1_page_11.png"
+            "src": "/Manga/the_cradle_that_hears_spells/chapter_1/chapter_1_page_11.png",
+            "width": 1024,
+            "height": 1535
           },
           {
             "name": "chapter_1_page_12.png",
-            "src": "/Manga/the_cradle_that_hears_spells/chapter_1/chapter_1_page_12.png"
+            "src": "/Manga/the_cradle_that_hears_spells/chapter_1/chapter_1_page_12.png",
+            "width": 1024,
+            "height": 1535
           }
         ]
       }
@@ -672,75 +925,111 @@
         "pages": [
           {
             "name": "chapter_01_page_01.png",
-            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_01.png"
+            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_01.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_01_page_02.png",
-            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_02.png"
+            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_02.png",
+            "width": 1536,
+            "height": 1024
           },
           {
             "name": "chapter_01_page_03.png",
-            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_03.png"
+            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_03.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_01_page_04.png",
-            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_04.png"
+            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_04.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_01_page_05.png",
-            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_05.png"
+            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_05.png",
+            "width": 1536,
+            "height": 1024
           },
           {
             "name": "chapter_01_page_06.png",
-            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_06.png"
+            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_06.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_01_page_07.png",
-            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_07.png"
+            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_07.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_01_page_08.png",
-            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_08.png"
+            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_08.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_01_page_09.png",
-            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_09.png"
+            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_09.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_01_page_10.png",
-            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_10.png"
+            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_10.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_01_page_11.png",
-            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_11.png"
+            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_11.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_01_page_12.png",
-            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_12.png"
+            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_12.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_01_page_13.png",
-            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_13.png"
+            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_13.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_01_page_14.png",
-            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_14.png"
+            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_14.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_01_page_15.png",
-            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_15.png"
+            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_15.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_01_page_16.png",
-            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_16.png"
+            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_16.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_01_page_17.png",
-            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_17.png"
+            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_17.png",
+            "width": 1024,
+            "height": 1536
           },
           {
             "name": "chapter_01_page_18.png",
-            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_18.png"
+            "src": "/Manga/The_Hushed_Cradle/chapter_1/chapter_01_page_18.png",
+            "width": 1024,
+            "height": 1536
           }
         ]
       }

@@ -1,309 +1,152 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import type { ReactNode } from "react";
-import { ArrowUpRight, RotateCcw } from "lucide-react";
-import Link from "next/link";
-import type { Project, ProjectSection } from "@/lib/projects";
-import { projects, slugifyProjectName } from "@/lib/projects";
+import { useSearchParams } from "next/navigation";
+import { ArrowDownUp, LayoutGrid, List, Search, SlidersHorizontal } from "lucide-react";
+import { useState } from "react";
+import { historySections, projects } from "@/lib/projects";
+import { ProjectCard } from "./project-card";
+import { MotionToggle } from "./history-particle-field";
 
-type DemoFilter = "all" | "with-demo" | "without-demo";
-type TimelineSort = "newest" | "oldest";
-
-type ProjectExplorerProps = {
-  sections: ProjectSection[];
-};
-
-function getUniqueOptions(getValues: (project: Project) => string[]) {
-  return Array.from(new Set(projects.flatMap(getValues))).sort((a, b) =>
-    a.localeCompare(b),
-  );
+function unique(values: string[]) {
+  return [...new Set(values)].sort((a, b) => a.localeCompare(b));
 }
 
-const techOptions = getUniqueOptions((project) => project.techStack);
-const useCaseOptions = getUniqueOptions((project) => project.useCases);
-const timelineOptions = getUniqueOptions((project) => [project.timeline]);
+const filters = [
+  { key: "stack", name: "Technology", options: unique(projects.flatMap((item) => item.techStack)) },
+  { key: "use", name: "Use case", options: unique(projects.flatMap((item) => item.useCases)) },
+  { key: "era", name: "Era", options: unique(projects.map((item) => item.timeline)) },
+  { key: "demo", name: "Demo", options: ["Has demo", "No demo"] },
+];
 
-function FilterButton({
-  active,
-  children,
-  onClick,
-}: {
-  active: boolean;
-  children: ReactNode;
-  onClick: () => void;
-}) {
-  return (
-    <button
-      aria-pressed={active}
-      className="filter-chip"
-      data-active={active}
-      onClick={onClick}
-      type="button"
-    >
-      {children}
-    </button>
-  );
-}
+export function ProjectExplorer() {
+  const params = useSearchParams();
+  const count = filters.filter((filter) => params.get(filter.key)).length;
+  const [expanded, setExpanded] = useState(count > 0);
+  const search = params.get("q") ?? "";
+  const terms = search.trim().toLowerCase().split(/\s+/);
+  const oldest = params.get("order") === "oldest";
+  const compact = params.get("view") === "list";
+  const stack = params.get("stack");
+  const useCase = params.get("use");
+  const era = params.get("era");
+  const demo = params.get("demo");
 
-function ProjectCard({ item }: { item: Project }) {
-  return (
-    <article className="history-card" data-project-card>
-      <div>
-        <div className="project-card-topline">
-          <span className="timeline-pill">{item.timeline}</span>
-          <span className="demo-pill" data-has-demo={item.hasDemo}>
-            {item.hasDemo ? "Demo" : "No demo listed"}
-          </span>
-        </div>
-        <h4>
-          <Link
-            className="history-card-detail-link"
-            href={`/projects/${slugifyProjectName(item.name)}`}
-          >
-            {item.name}
-          </Link>
-        </h4>
-        <p>{item.description}</p>
-      </div>
-
-      <div className="project-tag-groups" aria-label={`${item.name} tags`}>
-        <div className="project-tag-row" aria-label={`${item.name} tech stack`}>
-          {item.techStack.map((tag) => (
-            <span className="project-tag" data-tag-kind="tech" key={tag}>
-              {tag}
-            </span>
-          ))}
-        </div>
-        <div className="project-tag-row" aria-label={`${item.name} use cases`}>
-          {item.useCases.map((tag) => (
-            <span className="project-tag" data-tag-kind="use-case" key={tag}>
-              {tag}
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {(item.href || item.secondaryHref) && (
-        <div className="history-links">
-          {item.href && (
-            <a href={item.href}>
-              View
-              <ArrowUpRight aria-hidden="true" />
-            </a>
-          )}
-          {item.secondaryHref && (
-            <a href={item.secondaryHref}>
-              {item.secondaryLabel}
-              <ArrowUpRight aria-hidden="true" />
-            </a>
-          )}
-        </div>
-      )}
-    </article>
-  );
-}
-
-export function ProjectExplorer({ sections }: ProjectExplorerProps) {
-  const [selectedTech, setSelectedTech] = useState("All");
-  const [selectedUseCase, setSelectedUseCase] = useState("All");
-  const [selectedTimeline, setSelectedTimeline] = useState("All");
-  const [demoFilter, setDemoFilter] = useState<DemoFilter>("all");
-  const [timelineSort, setTimelineSort] = useState<TimelineSort>("newest");
-
-  const filteredSections = useMemo(() => {
-    const sortedSections =
-      timelineSort === "newest" ? sections : [...sections].reverse();
-
-    return sortedSections
-      .map((section) => ({
-        ...section,
-        items: projects.filter((project) => {
-          if (project.sectionPeriod !== section.period) {
-            return false;
-          }
-          const matchesTech =
-            selectedTech === "All" || project.techStack.includes(selectedTech);
-          const matchesUseCase =
-            selectedUseCase === "All" ||
-            project.useCases.includes(selectedUseCase);
-          const matchesTimeline =
-            selectedTimeline === "All" || project.timeline === selectedTimeline;
-          const matchesDemo =
-            demoFilter === "all" ||
-            (demoFilter === "with-demo" && project.hasDemo) ||
-            (demoFilter === "without-demo" && !project.hasDemo);
-
-          return (
-            matchesTech && matchesUseCase && matchesTimeline && matchesDemo
-          );
-        }),
-      }))
-      .filter((section) => section.items.length > 0);
-  }, [
-    demoFilter,
-    sections,
-    selectedTech,
-    selectedTimeline,
-    selectedUseCase,
-    timelineSort,
-  ]);
-
-  const activeFilterCount = [
-    selectedTech !== "All",
-    selectedUseCase !== "All",
-    selectedTimeline !== "All",
-    demoFilter !== "all",
-    timelineSort !== "newest",
-  ].filter(Boolean).length;
-
-  const visibleProjectCount = filteredSections.reduce(
-    (count, section) => count + section.items.length,
-    0,
-  );
-
-  function resetFilters() {
-    setSelectedTech("All");
-    setSelectedUseCase("All");
-    setSelectedTimeline("All");
-    setDemoFilter("all");
-    setTimelineSort("newest");
+  // Update the URL without adding a history entry for every keystroke.
+  function update(key?: string, value?: string) {
+    const query = new URLSearchParams(key ? window.location.search : "");
+    if (!key && compact) query.set("view", "list");
+    if (key && value) query.set(key, value);
+    else if (key) query.delete(key);
+    window.history.replaceState(null, "", query.size ? `?${query}` : window.location.pathname);
   }
 
+  const results = projects.filter((item) => {
+    const text = [item.name, item.description, item.timeline, ...item.techStack, ...item.useCases]
+      .join(" ")
+      .toLowerCase();
+    return (
+      terms.every((term) => text.includes(term)) &&
+      (!stack || item.techStack.includes(stack)) &&
+      (!useCase || item.useCases.includes(useCase)) &&
+      (!era || item.timeline === era) &&
+      (!demo || item.hasDemo === (demo === "Has demo"))
+    );
+  });
+  const groups = oldest ? [...historySections].reverse() : historySections;
+
   return (
-    <div className="project-explorer" data-reveal>
-      <div className="project-controls" aria-label="Project filters">
-        <div className="project-controls-header">
-          <div>
-            <p className="eyebrow">Sort projects</p>
-            <h3>Browse by stack, use case, timeline, or demo.</h3>
-          </div>
-          <button
-            className="reset-filters"
-            disabled={activeFilterCount === 0}
-            onClick={resetFilters}
-            type="button"
-          >
-            <RotateCcw aria-hidden="true" />
-            Reset
-          </button>
-        </div>
-
-        <div className="filter-group" aria-label="Timeline order">
-          <span>Timeline</span>
-          <div className="filter-options">
-            <FilterButton
-              active={timelineSort === "newest"}
-              onClick={() => setTimelineSort("newest")}
-            >
-              Newest first
-            </FilterButton>
-            <FilterButton
-              active={timelineSort === "oldest"}
-              onClick={() => setTimelineSort("oldest")}
-            >
-              Oldest first
-            </FilterButton>
-          </div>
-        </div>
-
-        <div className="filter-group" aria-label="Project tech stack filter">
-          <label htmlFor="tech-filter">Tech stack</label>
-          <select
-            id="tech-filter"
-            onChange={(event) => setSelectedTech(event.target.value)}
-            value={selectedTech}
-          >
-            {["All", ...techOptions].map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="filter-group" aria-label="Project use case filter">
-          <label htmlFor="use-case-filter">Use case</label>
-          <select
-            id="use-case-filter"
-            onChange={(event) => setSelectedUseCase(event.target.value)}
-            value={selectedUseCase}
-          >
-            {["All", ...useCaseOptions].map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="filter-group" aria-label="Timeline era">
-          <label htmlFor="timeline-filter">Era</label>
-          <select
-            id="timeline-filter"
-            onChange={(event) => setSelectedTimeline(event.target.value)}
-            value={selectedTimeline}
-          >
-            {["All", ...timelineOptions].map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="filter-group" aria-label="Demo availability">
-          <span>Demo</span>
-          <div className="filter-options">
-            <FilterButton
-              active={demoFilter === "all"}
-              onClick={() => setDemoFilter("all")}
-            >
-              All
-            </FilterButton>
-            <FilterButton
-              active={demoFilter === "with-demo"}
-              onClick={() => setDemoFilter("with-demo")}
-            >
-              Has demo
-            </FilterButton>
-            <FilterButton
-              active={demoFilter === "without-demo"}
-              onClick={() => setDemoFilter("without-demo")}
-            >
-              No demo listed
-            </FilterButton>
-          </div>
-        </div>
-
-        <p className="project-result-count" aria-live="polite">
-          Showing {visibleProjectCount} of {projects.length} projects.
-        </p>
+    <div className="explorer">
+      <div className="tools">
+        <label className="search-box">
+          <Search aria-hidden="true" size={20} />
+          <input
+            type="search"
+            placeholder="Search projects, tools, and topics"
+            aria-label="Search projects"
+            value={search}
+            onChange={(event) => update("q", event.target.value)}
+          />
+        </label>
+        <button
+          type="button"
+          aria-expanded={expanded}
+          aria-controls="filters"
+          onClick={() => setExpanded(!expanded)}
+        >
+          <SlidersHorizontal size={17} /> Filters {count > 0 && `(${count})`}
+        </button>
+        <button type="button" onClick={() => update("order", oldest ? "" : "oldest")}>
+          <ArrowDownUp size={17} /> {oldest ? "Oldest first" : "Newest first"}
+        </button>
       </div>
-
-      <div className="history-list">
-        {filteredSections.length > 0 ? (
-          filteredSections.map((section) => (
-            <section className="history-band" key={section.period}>
-              <div className="history-band-header">
-                <p className="eyebrow">{section.period}</p>
-                <h3>{section.title}</h3>
-              </div>
-              <div className="history-grid">
-                {section.items.map((item) => (
-                  <div key={item.name}>
-                    <ProjectCard item={item} />
-                  </div>
-                ))}
-              </div>
-            </section>
-          ))
-        ) : (
-          <div className="empty-projects" role="status">
-            No projects match those filters.
-          </div>
-        )}
+      <div id="filters" hidden={!expanded}>
+        {filters.map(({ key, name, options }) => (
+          <label key={key}>
+            {name}
+            <select
+              value={params.get(key) ?? ""}
+              onChange={(event) => update(key, event.target.value)}
+            >
+              <option value="">All</option>
+              {options.map((option) => (
+                <option key={option}>{option}</option>
+              ))}
+            </select>
+          </label>
+        ))}
       </div>
+      <div className="result-summary">
+        <div className="result-count">
+          <p role="status">
+            {results.length} of {projects.length} projects
+          </p>
+          {(search || count > 0 || oldest) && (
+            <button type="button" onClick={() => update()}>
+              Reset all
+            </button>
+          )}
+        </div>
+        <div className="gallery-options">
+          <MotionToggle />
+          <div className="view-controls" role="group" aria-label="Project layout">
+            <button
+              type="button"
+              aria-label="Grid view"
+              title="Grid view"
+              aria-pressed={!compact}
+              onClick={() => update("view", "")}
+            >
+              <LayoutGrid size={18} />
+            </button>
+            <button
+              type="button"
+              aria-label="List view"
+              title="List view"
+              aria-pressed={compact}
+              onClick={() => update("view", "list")}
+            >
+              <List size={20} />
+            </button>
+          </div>
+        </div>
+      </div>
+      {!results.length && (
+        <h3 className="no-results">No matches. Try a different search or reset the filters.</h3>
+      )}
+      {groups.map((section) => {
+        const items = results.filter((item) => item.sectionPeriod === section.period);
+        if (!items.length) return null;
+        return (
+          <section className="archive-group" key={section.period}>
+            <h2>{section.period}</h2>
+            <div className={compact ? "work-list" : "work-grid"}>
+              {(oldest ? items.reverse() : items).map((item) => (
+                <ProjectCard key={item.slug} item={item} showDemo compact={compact} />
+              ))}
+            </div>
+          </section>
+        );
+      })}
     </div>
   );
 }

@@ -2,9 +2,13 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import "./reader.css";
 import { ArrowLeft, Minus, Plus, RotateCcw, X } from "lucide-react";
 
 export type MangaPage = {
+  width: number;
+  height: number;
   name: string;
   src: string;
 };
@@ -70,6 +74,16 @@ const mobileReaderBreakpoint = 780;
 const mobileReaderGutter = 24;
 const desktopReaderMaxWidth = 860;
 const desktopReaderWidthRatio = 0.56;
+
+function storyTitle(name: string) {
+  if (name === "RebornAgain1") return "Reborn Again";
+  if (name === "Story1") return "Story 1";
+  return name
+    .replaceAll("_", " ")
+    .replace(/\b[a-z]/g, (letter) => letter.toUpperCase())
+    .replaceAll(" Of ", " of ")
+    .replaceAll(" The ", " the ");
+}
 
 function clampZoom(zoom: number) {
   const clampedZoom = Math.min(Math.max(zoom, minZoom), maxZoom);
@@ -145,10 +159,7 @@ function getReaderWidth() {
     return Math.max(280, viewportWidth - mobileReaderGutter);
   }
 
-  return Math.min(
-    desktopReaderMaxWidth,
-    Math.floor(viewportWidth * desktopReaderWidthRatio),
-  );
+  return Math.min(desktopReaderMaxWidth, Math.floor(viewportWidth * desktopReaderWidthRatio));
 }
 
 export function MangaReader({ library }: MangaReaderProps) {
@@ -165,8 +176,11 @@ export function MangaReader({ library }: MangaReaderProps) {
   const transformRef = useRef<Transform>({ scale: 1, x: 0, y: 0 });
   const [selectedStory, setSelectedStory] = useState<MangaStory | null>(null);
   const [transform, setTransform] = useState<Transform>({ scale: 1, x: 0, y: 0 });
-  const firstChapter = selectedStory?.chapters[0];
-  const pages = firstChapter?.pages ?? [];
+  const [currentPage, setCurrentPage] = useState(0);
+  const pages =
+    selectedStory?.chapters.flatMap((chapter) =>
+      chapter.pages.map((page) => ({ ...page, chapter: storyTitle(chapter.name) })),
+    ) ?? [];
   const isZoomed = transform.scale > minZoom + zoomEpsilon;
 
   const getBounds = useCallback((scale: number) => {
@@ -257,10 +271,9 @@ export function MangaReader({ library }: MangaReaderProps) {
       }
 
       const surfaceRect = surface.getBoundingClientRect();
-      const focalX =
-        (clientX ?? surfaceRect.left + surface.clientWidth / 2) - surfaceRect.left;
-      const focalY =
-        (clientY ?? surfaceRect.top + surface.clientHeight / 2) - surfaceRect.top;
+      const focalX = (clientX ?? surfaceRect.left + surface.clientWidth / 2) - surfaceRect.left;
+      // Center toolbar zoom on the visible part of the story.
+      const focalY = (clientY ?? window.innerHeight / 2) - surfaceRect.top;
       const contentX = (focalX - content.offsetLeft - previous.x) / previous.scale;
       const contentY = (focalY - content.offsetTop - previous.y) / previous.scale;
 
@@ -274,6 +287,7 @@ export function MangaReader({ library }: MangaReaderProps) {
   );
 
   const saveReaderProgress = useCallback((story: MangaStory, pageIndex: number) => {
+    setCurrentPage(pageIndex);
     if (lastSavedPageRef.current === pageIndex) {
       return;
     }
@@ -303,11 +317,7 @@ export function MangaReader({ library }: MangaReaderProps) {
         const params = new URLSearchParams(window.location.search);
         params.set("story", story.name);
         params.set("page", String(pageIndex + 1));
-        window.history.replaceState(
-          null,
-          "",
-          `${window.location.pathname}?${params}`,
-        );
+        window.history.replaceState(null, "", `${window.location.pathname}?${params}`);
       } catch {
         // Mobile browsers can reject frequent history writes while scrolling.
       }
@@ -317,7 +327,7 @@ export function MangaReader({ library }: MangaReaderProps) {
   function openStory(story: MangaStory) {
     setSelectedStory(story);
     restoredPageRef.current = true;
-    lastSavedPageRef.current = 0;
+    lastSavedPageRef.current = -1;
     resetZoom();
     saveReaderProgress(story, 0);
 
@@ -330,7 +340,7 @@ export function MangaReader({ library }: MangaReaderProps) {
       // Non-critical; scroll progress is also stored in sessionStorage.
     }
 
-    window.scrollTo({ left: 0, top: 0 });
+    window.scrollTo({ left: 0, top: 0, behavior: "instant" });
   }
 
   function closeStory() {
@@ -344,7 +354,7 @@ export function MangaReader({ library }: MangaReaderProps) {
     } catch {
       // Leaving the URL alone is better than crashing the reader.
     }
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "instant" });
   }
 
   function handlePointerDown(event: React.PointerEvent<HTMLElement>) {
@@ -461,10 +471,9 @@ export function MangaReader({ library }: MangaReaderProps) {
     if (pinch && event.touches.length >= 2) {
       event.preventDefault();
       const focal = getTouchFocalPoint(event.touches);
-      const nextScale = pinch.transform.scale * getPinchZoomMultiplier(
-        getTouchDistance(event.touches),
-        pinch.distance,
-      );
+      const nextScale =
+        pinch.transform.scale *
+        getPinchZoomMultiplier(getTouchDistance(event.touches), pinch.distance);
 
       transformRef.current = pinch.transform;
       zoomAroundPoint(nextScale, focal.x, focal.y);
@@ -590,39 +599,29 @@ export function MangaReader({ library }: MangaReaderProps) {
 
     try {
       const params = new URLSearchParams(window.location.search);
-      const requestedStory = library.find(
-        (story) => story.name === params.get("story"),
-      );
+      const requestedStory = library.find((story) => story.name === params.get("story"));
 
-      if (requestedStory) {
-        lastSavedPageRef.current = Math.max(
-          Number(params.get("page") ?? 1) - 1,
-          0,
-        );
-        restoredPageRef.current = false;
-        restoreTimeout = window.setTimeout(
-          () => setSelectedStory(requestedStory),
-          0,
-        );
-        return () => {
-          if (restoreTimeout !== null) {
-            window.clearTimeout(restoreTimeout);
-          }
-        };
-      }
+      const progress = requestedStory
+        ? null
+        : (JSON.parse(window.sessionStorage.getItem(readerStorageKey) ?? "null") as {
+            page?: number;
+            story?: string;
+          } | null);
+      const story = requestedStory ?? library.find((item) => item.name === progress?.story);
+      if (!story) return;
 
-      const progress = JSON.parse(
-        window.sessionStorage.getItem(readerStorageKey) ?? "null",
-      ) as { page?: number; story?: string } | null;
-      const story = library.find((item) => item.name === progress?.story);
-
-      if (!story) {
-        return;
-      }
-
-      lastSavedPageRef.current = Math.max((progress?.page ?? 1) - 1, 0);
+      const requestedPage = Number(requestedStory ? params.get("page") : progress?.page);
+      const length = story.chapters.reduce((sum, chapter) => sum + chapter.pages.length, 0);
+      const index =
+        Number.isInteger(requestedPage) && requestedPage > 0 && requestedPage <= length
+          ? requestedPage - 1
+          : 0;
+      lastSavedPageRef.current = index;
       restoredPageRef.current = false;
-      restoreTimeout = window.setTimeout(() => setSelectedStory(story), 0);
+      restoreTimeout = window.setTimeout(() => {
+        setSelectedStory(story);
+        setCurrentPage(index);
+      }, 0);
     } catch {
       // Bad stored state should not stop the library from loading.
     }
@@ -665,19 +664,8 @@ export function MangaReader({ library }: MangaReaderProps) {
         scrollFrameRef.current = null;
         const readingLine = Math.min(window.innerHeight * 0.35, 260);
         let activePage = 0;
-        let activeDistance = Number.POSITIVE_INFINITY;
-
         pageRefs.current.forEach((page, index) => {
-          if (!page) {
-            return;
-          }
-
-          const distance = Math.abs(page.getBoundingClientRect().top - readingLine);
-
-          if (distance < activeDistance) {
-            activeDistance = distance;
-            activePage = index;
-          }
+          if (page && page.getBoundingClientRect().top <= readingLine) activePage = index;
         });
 
         saveReaderProgress(story, activePage);
@@ -721,16 +709,16 @@ export function MangaReader({ library }: MangaReaderProps) {
 
   if (library.length === 0) {
     return (
-      <main className="manga-shell">
+      <main className="wrap manga-shell">
         <div className="manga-empty">
-          <Link className="project-back-link" href="/#work">
+          <Link className="project-back-link" href="/projects/manga-generator-and-viewer">
             <ArrowLeft aria-hidden="true" />
-            Project history
+            Manga Generator
           </Link>
           <h1>Manga Library</h1>
           <p>
-            Add story folders to <code>public/Manga</code> with a thumbnail,
-            description, and chapter images to load the reader.
+            Add story folders to <code>public/Manga</code> with a thumbnail, description, and
+            chapter images to load the reader.
           </p>
         </div>
       </main>
@@ -746,8 +734,10 @@ export function MangaReader({ library }: MangaReaderProps) {
             <span>Library</span>
           </button>
           <div>
-            <p>{selectedStory.name}</p>
-            <h1>{firstChapter?.name ?? "Chapter 1"}</h1>
+            <p>{storyTitle(selectedStory.name)}</p>
+            <h1>
+              {pages[currentPage]?.chapter} · {currentPage + 1} / {pages.length}
+            </h1>
           </div>
           <div className="manga-zoom-controls" aria-label="Zoom controls">
             <button
@@ -758,12 +748,7 @@ export function MangaReader({ library }: MangaReaderProps) {
             >
               <Minus aria-hidden="true" />
             </button>
-            <button
-              aria-label="Reset zoom"
-              disabled={!isZoomed}
-              onClick={resetZoom}
-              type="button"
-            >
+            <button aria-label="Reset zoom" disabled={!isZoomed} onClick={resetZoom} type="button">
               <RotateCcw aria-hidden="true" />
             </button>
             <button
@@ -781,9 +766,7 @@ export function MangaReader({ library }: MangaReaderProps) {
           aria-label={`${selectedStory.name} pages`}
           className="manga-scroll-viewport"
           data-zoomed={isZoomed}
-          onDoubleClick={(event) =>
-            zoomAroundPoint(isZoomed ? 1 : 2, event.clientX, event.clientY)
-          }
+          onDoubleClick={(event) => zoomAroundPoint(isZoomed ? 1 : 2, event.clientX, event.clientY)}
           onPointerCancel={handlePointerUp}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
@@ -811,20 +794,12 @@ export function MangaReader({ library }: MangaReaderProps) {
           >
             {pages.map((page, index) => (
               <img
-                alt={`${selectedStory.name} ${firstChapter?.name ?? "chapter"} page ${index + 1}`}
+                alt={`${storyTitle(selectedStory.name)} ${page.chapter} page ${index + 1}`}
+                width={page.width}
+                height={page.height}
                 decoding="async"
                 key={page.src}
                 loading={index < 2 ? "eager" : "lazy"}
-                onLoad={() => {
-                  if (index === lastSavedPageRef.current && !restoredPageRef.current) {
-                    pageRefs.current[index]?.scrollIntoView({
-                      block: "start",
-                      inline: "start",
-                    });
-                    resetHorizontalScroll();
-                    restoredPageRef.current = true;
-                  }
-                }}
                 ref={(node) => {
                   pageRefs.current[index] = node;
                 }}
@@ -838,23 +813,25 @@ export function MangaReader({ library }: MangaReaderProps) {
   }
 
   return (
-    <main className="manga-shell">
+    <main className="wrap manga-shell">
       <section className="manga-library" aria-labelledby="manga-title">
         <header className="manga-library-header">
-          <Link className="project-back-link" href="/#work">
+          <Link className="project-back-link" href="/projects/manga-generator-and-viewer">
             <ArrowLeft aria-hidden="true" />
-            Project history
+            Manga Generator
           </Link>
           <div>
-            <p className="eyebrow">Demo</p>
-            <h1 id="manga-title">Manga Library</h1>
+            <h1 id="manga-title">
+              Manga library
+              <span className="period" />
+            </h1>
           </div>
         </header>
 
         <div className="manga-grid">
-          {library.map((story) => (
+          {library.map((story, index) => (
             <button
-              aria-label={`Open ${story.name}`}
+              aria-label={`Open ${storyTitle(story.name)}`}
               className="manga-card"
               key={story.name}
               onClick={() => openStory(story)}
@@ -862,17 +839,24 @@ export function MangaReader({ library }: MangaReaderProps) {
             >
               <span className="manga-card-image">
                 {story.thumbnail ? (
-                  <img alt="" src={story.thumbnail} />
+                  <Image
+                    alt=""
+                    loading={index < 5 ? "eager" : "lazy"}
+                    src={story.thumbnail}
+                    width={320}
+                    height={480}
+                    sizes="(max-width: 650px) 45vw, 250px"
+                  />
                 ) : (
                   <span aria-hidden="true">{story.name.slice(0, 1)}</span>
                 )}
-                {story.description && (
+                {story.description && story.name !== "Story1" && (
                   <span className="manga-card-description">
                     <span>{stripMarkdown(story.description)}</span>
                   </span>
                 )}
               </span>
-              <span className="manga-card-title">{story.name}</span>
+              <span className="manga-card-title">{storyTitle(story.name)}</span>
             </button>
           ))}
         </div>

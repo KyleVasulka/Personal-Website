@@ -31,7 +31,7 @@ export const historySections = [
       {
         name: "Manga Generator and Viewer",
         description:
-          "A manga generation pipeline and reader demo that loads local story folders and supports mobile reading, progress tracking, and zoomable pages.",
+          "An AI agent turns a premise into a story, plans each panel, and illustrates the first chapter. A mobile reader keeps track of your place.",
         href: "/manga",
         techStack: ["Next.js", "Manga reader", "Interactive UI"],
         useCases: ["Demo", "Creative tool"],
@@ -40,7 +40,7 @@ export const historySections = [
       {
         name: "TimeSurgeLabs",
         description:
-          "Cofounder of an AI-accelerated software development studio focused on building apps with AI.",
+          "I cofounded TimeSurgeLabs, a software studio where we use AI to build apps.",
         href: "https://timesurgelabs.com/",
         techStack: ["AI", "Web apps", "Product systems"],
         useCases: ["AI product studio", "Software services"],
@@ -141,7 +141,7 @@ export const historySections = [
       {
         name: "Harmonic-Piano",
         description:
-          "A synthesizer where you select which harmonics individual notes should play, live-adjusting each note's timbre.",
+          "A synthesizer that lets you change the timbre of each note by mixing its harmonics in real time.",
         href: "https://youtu.be/gYpqAZQKDLQ",
         secondaryHref: "https://www.youtube.com/watch?v=rRnOtKlg4jA",
         secondaryLabel: "Inspiration",
@@ -372,7 +372,7 @@ export const historySections = [
       {
         name: "NASA SUITS",
         description:
-          "In college, created a spacesuit user interface for astronaut spacewalks using Unity, Node, PHP, and MySQL.",
+          "In college, I built a spacesuit interface for astronauts on spacewalks using Unity, Node.js, PHP, and MySQL.",
         techStack: ["Unity", "Node.js", "PHP", "MySQL"],
         useCases: ["Space UI", "Competition project"],
         timeline: "College",

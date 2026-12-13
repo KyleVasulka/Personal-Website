@@ -1,3 +1,4 @@
+import { imageSizeFromFile } from "image-size/fromFile";
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -40,8 +41,9 @@ function getMangaLibrary() {
       const storyDirectory = join(mangaDirectory, storyName);
       const thumbnailPath = join(storyDirectory, "thumbnail.png");
       const chapters = readdirSync(storyDirectory)
-        .filter((chapterName) =>
-          statSync(join(storyDirectory, chapterName)).isDirectory(),
+        .filter(
+          (chapterName) =>
+            chapterName !== "images" && statSync(join(storyDirectory, chapterName)).isDirectory(),
         )
         .sort(naturalCompare)
         .map((chapterName) => {
@@ -73,4 +75,18 @@ function getMangaLibrary() {
     .filter((story) => story.chapters.length > 0);
 }
 
-writeFileSync(manifestPath, `${JSON.stringify(getMangaLibrary(), null, 2)}\n`);
+// Reserve each page's actual height before lazy images load so a deep link
+// can scroll directly to its destination, even on slow connections.
+const library = getMangaLibrary();
+for (const story of library) {
+  for (const chapter of story.chapters) {
+    for (const page of chapter.pages) {
+      const { width, height } = await imageSizeFromFile(
+        join(mangaDirectory, story.name, chapter.name, page.name),
+      );
+      page.width = width;
+      page.height = height;
+    }
+  }
+}
+writeFileSync(manifestPath, `${JSON.stringify(library, null, 2)}\n`);
